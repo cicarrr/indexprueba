@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ejercicio con Variables CSS</title>
+
+<style>
+  /* 🔹 1. Variables globales: disponibles en toda la página */
+  :root {
+    --color-fondo: #f0f4ff;
+    --color-texto: #222;
+    --color-borde: #ccd9ff;
+    --radio-borde: 12px;
+    --tamano-fuente: 16px;
+    --espaciado: 20px;
+  }
+
+  /* 🔸 2. Estilos generales */
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+    font-size: var(--tamano-fuente);
+    margin: 0;
+    padding: var(--espaciado);
+  }
+
+  h1 {
+    color: #2a4dff;
+    margin-bottom: var(--espaciado);
+  }
+
+  /* 🔹 3. Tarjeta base: usa variables globales */
+  .tarjeta {
+    background: white;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: var(--espaciado);
+    margin-bottom: var(--espaciado);
+    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* 🔸 4. Estado al pasar el cursor */
+  .tarjeta:hover {
+    --color-borde: #4c6fff;  /* Cambia solo esta variable */
+    border-color: var(--color-borde);
+    transform: translateY(-4px);
+  }
+
+  /* 🔹 5. Tema alternativo: redefinimos variables locales */
+  .tarjeta.alt {
+    --color-fondo: #212121;
+    --color-texto: #f5f5f5;
+    --color-borde: #555;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    border-color: var(--color-borde);
+  }
+
+  .tarjeta.alt:hover {
+    --color-borde: #00ff99;
+    border-color: var(--color-borde);
+  }
+
+  /* 🔸 6. Títulos dentro de las tarjetas */
+  .tarjeta h2 {
+    margin-top: 0;
+    color: inherit; /* usa el color de texto actual (depende de la variable) */
+  }
+
+  /* 🔹 7. Responsivo (solo para buena práctica) */
+  @media (max-width: 600px) {
+    :root {
+      --tamano-fuente: 14px;
+      --espaciado: 12px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+  <h1>Uso de Variables CSS</h1>
+
+  <div class="tarjeta">
+    <h2>Tema Claro</h2>
+    <p>Esta tarjeta usa las variables globales declaradas en <code>:root</code>.</p>
+    <p>Pasa el cursor por encima para ver cómo cambia el color del borde.</p>
+  </div>
+
+  <div class="tarjeta alt">
+    <h2>Tema Oscuro</h2>
+    <p>Esta redefine las variables <strong>dentro de la clase</strong> <code>.alt</code>.</p>
+    <p>Fíjate que el CSS base es el mismo, solo cambian los valores de las variables.</p>
+  </div>
+
+</body>
+</html>
